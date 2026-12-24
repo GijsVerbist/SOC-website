@@ -36,7 +36,7 @@ function icon(name, size = 20) {
 
 const page = document.body.dataset.page;
 const email = 'info@soctennis.be';
-const padelEmail = 'padel@soc-tennispadel.be';
+const padelEmail = 'padel@soctennis.be';
 const clubAddress = 'Bredabaan 1157, 2930 Brasschaat';
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clubAddress)}`;
 
@@ -314,11 +314,12 @@ function documents() {
 
 function contact() {
   const roles = [
-    ['bestuur', 'group', 'brand', 'Bestuur & secretariaat', 'Voor algemene clubvragen, lidmaatschap en administratie.', email],
-    ['tennis', 'tennis', 'brand', 'Tennisopleiding', 'Voor lessen, stages en inschrijvingen. Het secretariaat verwijst je door naar de trainers.', email],
+    ['bestuur', 'group', 'brand', 'Bestuur', 'Voor vragen aan het clubbestuur.', email],
+    ['secretariaat', 'mail', 'brand', 'Secretariaat', 'Voor algemene clubvragen, lidmaatschap en administratie.', 'secretaris@soctennis.be'],
+    ['tennis', 'tennis', 'brand', 'Tennisopleiding', 'Voor lessen, stages en inschrijvingen.', 'tennisschool@soctennis.be'],
     ['padel', 'padel', 'brand', 'Padelcoördinatie', 'Voor initiaties, lessenreeksen en privétraining.', padelEmail],
     ['competitie', 'cup', 'clay', 'Interclub & tornooien', 'Voor vragen over ploegen, tornooien of deelname.', email],
-    ['sponsoring', 'group', 'neutral', 'Sponsoring', 'Voor samenwerkingen met de club en mogelijkheden voor baansponsoring.', email],
+    ['sponsoring', 'group', 'neutral', 'Sponsoring', 'Voor samenwerkingen met de club.', email],
   ];
   return pageLayout('Contact', 'Contact & Wie is wie', 'Vind bij wie je terechtkan voor lessen, lidmaatschap, competitie of sponsoring.', `
     <div class="contact-grid">
@@ -336,8 +337,7 @@ function contact() {
         <p><a href="${mapUrl}" target="_blank" rel="noopener">${clubAddress}</a></p>
         <a class="button subtle" href="${mapUrl}" target="_blank" rel="noopener">Bekijk op de kaart ${icon('diagonal', 17)}</a>
       </aside>
-    </div>
-    ${note('De namen van de bestuursleden en het afzonderlijke e-mailadres voor padel moeten nog worden bevestigd.')}`);
+    </div>`);
 }
 
 const views = { home, tennis, padel, competitie: competition, kalender: calendar, sponsors, socials, documenten: documents, contact };
