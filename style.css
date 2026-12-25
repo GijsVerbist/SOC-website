@@ -137,9 +137,10 @@ h1, h2, h3 { line-height: 1.14; letter-spacing: -.033em; }
 .section-title { margin-bottom: 16px; font-size: 1.55rem; }
 .table-card { overflow: hidden; }
 .table-card h2 { font-size: 1.22rem; padding: 20px 23px; }
+.table-note { border-top: 1px solid var(--line); padding: 14px 23px 17px; color: var(--muted); font-size: .88rem; }
 .table-scroll { overflow-x: auto; }
 .table-scroll:focus-visible { outline-offset: -3px; }
-table { border-collapse: collapse; width: 100%; text-align: left; min-width: 600px; font-size: .91rem; }
+table { border-collapse: collapse; width: 100%; text-align: left; font-size: .91rem; }
 thead { background: var(--brand-soft); color: var(--brand-blue); text-transform: uppercase; font-size: .71rem; letter-spacing: .07em; }
 th, td { padding: 12px 23px; }
 tbody tr + tr { border-top: 1px solid var(--line); }
@@ -148,7 +149,7 @@ tbody td:last-child { color: var(--brand-blue); font-weight: 700; }
 .person-card { display: flex; align-items: center; gap: 12px; padding: 17px 19px; }
 .person-card h2, .person-card h3 { font-size: 1.07rem; letter-spacing: -.015em; }
 .person-card p { color: var(--muted); font-size: .86rem; margin-top: 4px; }
-.avatar { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 50%; flex: none; font-weight: 790; }
+.person-card .avatar { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 50%; flex: none; font-weight: 790; color: var(--brand-blue); }
 .control-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 23px; }
 .control-group button { min-height: 39px; border: 1px solid var(--line); border-radius: 8px; padding: 7px 13px; color: var(--ink); background: var(--white); font-size: .88rem; font-weight: 720; }
 .control-group button:hover { border-color: var(--brand-blue); }

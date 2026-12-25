@@ -36,7 +36,7 @@ function icon(name, size = 20) {
 
 const page = document.body.dataset.page;
 const email = 'info@soctennis.be';
-const padelEmail = 'padel@soc-tennispadel.be';
+const padelEmail = 'padel@soctennis.be';
 const clubAddress = 'Bredabaan 1157, 2930 Brasschaat';
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clubAddress)}`;
 
@@ -149,38 +149,58 @@ function home() {
 
 function tennis() {
   const seasons = [
-    ['Voorjaar', 'brand', 'Voorjaarsreeks (10 weken)', 'Van april tot juni op onze gravelterreinen.'],
-    ['Zomer', 'clay', 'Zomerstages & kampen', 'Wekelijkse jeugdstages in juli en augustus, met tennis en sportieve spelletjes.'],
-    ['Winter', 'neutral', 'Winterlessen (20 weken)', 'Van september tot maart, met vaste trainingsmomenten voor jeugd en volwassenen.'],
+    ['Voorjaar', 'brand', 'Lentelessen 2027 (9 weken)', 'Van april tot juni op onze gravelterreinen.', 'https://www.tennisenpadelvlaanderen.be/evenement-item?eventId=118213&amp;clubId=2357'],
+    ['Zomer', 'clay', 'Zomerstages & kampen', 'Jeugdstages in juli en augustus, met tennis en sportieve spelletjes.', 'https://www.tennisenpadelvlaanderen.be/nl/clubdashboard/club-evenementen?clubId=2357'],
+    ['Winter', 'neutral', 'Winterlessen 2026-2027 (volzet)', 'Van september tot maart, met vaste trainingsmomenten voor jeugd en volwassenen.'],
   ];
-  const formulas = [
-    ['Kids Tennis (Blauw/Rood)', '4–8 jaar', '1 uur per week · max. 6', '€ 110 / reeks'],
-    ['Jeugd (Oranje/Groen/Geel)', '9–17 jaar', '1 uur per week · max. 4', '€ 145 / reeks'],
-    ['Groepsles volwassenen', 'Vanaf 18 jaar · alle niveaus', '1 uur per week · max. 4', '€ 165 / reeks'],
-    ['Privéles of duo', 'Alle leeftijden', 'Op afspraak', 'Op aanvraag'],
+  const rates = [
+    ['Jeugd van 4–5 jaar (geboren in 2022–2023)', '€ 90'],
+    ['Jeugd vanaf 6 jaar (geboren in 2021 of eerder)', '€ 110'],
+    ['Volwassenen', 'Afhankelijk van groepsgrootte'],
   ];
   const coaches = [
-    ['PT', 'brand', 'Pieter Peeters', 'Hoofdtrainer · A-diploma'],
-    ['AJ', 'neutral', 'Annelies Janssens', 'Kids & jeugd · B-diploma'],
-    ['LW', 'clay', 'Lucas Wouters', 'Volwassenen & competitie'],
+    ['TG', 'brand', 'Tom Geens', 'Hoofdtrainer'],
+    ['WV', 'neutral', 'Wannes Verbist', 'Tennistrainer'],
+    ['DP', 'neutral', 'Demi Paelinckx', 'Tennistrainer'],
+    ['GV', 'neutral', 'Gijs Verbist', 'Tennistrainer'],
+    ['DS', 'neutral', 'Dirk Samsom', 'Tennistrainer'],
+    ['HVH', 'neutral', 'Hans Van Hasselt', 'Tennistrainer'],
+    ['MV', 'neutral', 'Maxim Verhaert', 'Tennistrainer'],
+    ['CDB', 'neutral', 'Christophe De Beleyr', 'Tennistrainer'],
+    ['AG', 'neutral', 'Arthur Geens', 'Tennistrainer'],
+    ['TV', 'neutral', 'Thibaut Vercauteren', 'Tennistrainer'],
+    ['MS', 'neutral', 'Maxime Samsom', 'Tennistrainer'],
+    ['LS', 'neutral', 'Lotte Segers', 'Tennistrainer'],
+    ['NS', 'neutral', 'Nora Segers', 'Tennistrainer'],
+    ['AM', 'neutral', 'Annemie Maes', 'Tennistrainer'],
+    ['MS', 'neutral', 'Maarten Suys', 'Tennistrainer'],
+    ['OJ', 'neutral', 'Olivier Janssens', 'Tennistrainer'],
+    ['YC', 'neutral', 'Yaro Christiaensen', 'Tennistrainer'],
+    ['NV', 'neutral', 'Nio Verdickt', 'Tennistrainer'],
+    ['JG', 'neutral', 'Jules Geens', 'Tennistrainer'],
+    ['MC', 'neutral', 'Maxim Cornelissens', 'Tennistrainer'],
   ];
   return pageLayout('Tennisopleiding', 'Tennislessen op SOC', 'Van je eerste opslag tot wedstrijdtraining. Ontdek het lesaanbod voor kinderen, jongeren en volwassenen.', `
     <div class="grid three">
-      ${seasons.map(([label, tone, title, description]) => `<article class="card info-card">${badge(label, tone)}<h2>${title}</h2><p>${description}</p></article>`).join('')}
+      ${seasons.map(([label, tone, title, description, href]) => `
+        <article class="card info-card">
+          ${badge(label, tone)}<h2>${title}</h2><p>${description}</p>
+          ${href ? `<p>Voor meer informatie verwijzen we u graag door naar <a class="text-link" href="${href}" target="_blank" rel="noopener" aria-label="Tennis en Padel Vlaanderen: ${title} (opent in een nieuw tabblad)">Tennis en Padel Vlaanderen</a>.</p>` : ''}
+        </article>`).join('')}
     </div>
     <section class="card table-card section-gap">
       <h2 id="tennis-tarieven">Overzicht & richtprijzen</h2>
       <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tennis-tarieven">
         <table>
-          <thead><tr><th scope="col">Formule</th><th scope="col">Doelgroep</th><th scope="col">Duur / groep</th><th scope="col">Richtprijs</th></tr></thead>
-          <tbody>${formulas.map(([name, group, duration, price]) => `<tr><th scope="row">${name}</th><td>${group}</td><td>${duration}</td><td>${price}</td></tr>`).join('')}</tbody>
+          <thead><tr><th scope="col">Doelgroep</th><th scope="col">Prijs</th></tr></thead>
+          <tbody>${rates.map(([group, price]) => `<tr><th scope="row">${group}</th><td>${price}</td></tr>`).join('')}</tbody>
         </table>
       </div>
+      <p class="table-note">Bij de lesplanning houden we zoveel mogelijk rekening met de opgegeven gegevens en voorkeuren. We stemmen die af op de praktische organisatie en de beschikbare lesmomenten, zodat alles binnen de totale lesplanning past.</p>
     </section>
     <section class="section-gap">
-      <h2 class="section-title">Onze tennistrainers</h2>
-      <div class="grid three">${coaches.map(([initials, tone, name, role]) => `<article class="card person-card"><span class="avatar ${tone}">${initials}</span><div><h3>${name}</h3><p>${role}</p></div></article>`).join('')}</div>
-      ${note('De tarieven en trainers zijn overgenomen uit de mockup en moeten nog worden bevestigd.')}
+      <h2 class="section-title">Onze tennistrainers onder leiding van Tom Geens</h2>
+      <div class="grid three">${coaches.map(([initials, tone, name, role]) => `<article class="card person-card"><span class="avatar ${tone}" aria-hidden="true">${initials}</span><div><h3>${name}</h3><p>${role}</p></div></article>`).join('')}</div>
     </section>
     ${callout('Interesse in tennisles?', 'Vraag naar de actuele reeksen en inschrijfmogelijkheden.', button('Vraag naar tennislessen', 'contact.html#tennis'), true)}`);
 }
@@ -314,11 +334,12 @@ function documents() {
 
 function contact() {
   const roles = [
-    ['bestuur', 'group', 'brand', 'Bestuur & secretariaat', 'Voor algemene clubvragen, lidmaatschap en administratie.', email],
-    ['tennis', 'tennis', 'brand', 'Tennisopleiding', 'Voor lessen, stages en inschrijvingen. Het secretariaat verwijst je door naar de trainers.', email],
+    ['bestuur', 'group', 'brand', 'Bestuur', 'Voor vragen aan het clubbestuur.', email],
+    ['secretariaat', 'mail', 'brand', 'Secretariaat', 'Voor algemene clubvragen, lidmaatschap en administratie.', 'secretaris@soctennis.be'],
+    ['tennis', 'tennis', 'brand', 'Tennisopleiding', 'Voor lessen, stages en inschrijvingen.', 'tennisschool@soctennis.be'],
     ['padel', 'padel', 'brand', 'Padelcoördinatie', 'Voor initiaties, lessenreeksen en privétraining.', padelEmail],
     ['competitie', 'cup', 'clay', 'Interclub & tornooien', 'Voor vragen over ploegen, tornooien of deelname.', email],
-    ['sponsoring', 'group', 'neutral', 'Sponsoring', 'Voor samenwerkingen met de club en mogelijkheden voor baansponsoring.', email],
+    ['sponsoring', 'group', 'neutral', 'Sponsoring', 'Voor samenwerkingen met de club.', email],
   ];
   return pageLayout('Contact', 'Contact & Wie is wie', 'Vind bij wie je terechtkan voor lessen, lidmaatschap, competitie of sponsoring.', `
     <div class="contact-grid">
@@ -336,8 +357,7 @@ function contact() {
         <p><a href="${mapUrl}" target="_blank" rel="noopener">${clubAddress}</a></p>
         <a class="button subtle" href="${mapUrl}" target="_blank" rel="noopener">Bekijk op de kaart ${icon('diagonal', 17)}</a>
       </aside>
-    </div>
-    ${note('De namen van de bestuursleden en het afzonderlijke e-mailadres voor padel moeten nog worden bevestigd.')}`);
+    </div>`);
 }
 
 const views = { home, tennis, padel, competitie: competition, kalender: calendar, sponsors, socials, documenten: documents, contact };
