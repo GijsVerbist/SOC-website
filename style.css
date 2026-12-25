@@ -110,7 +110,7 @@ h1, h2, h3 { line-height: 1.14; letter-spacing: -.033em; }
 .story-card a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .story-image { display: block; height: clamp(135px, 15vw, 203px); background: var(--brand-soft) center / cover no-repeat; }
 .image-tennis { background-color: #b36648; background-image: url("assets/tennisles.jpg"); }
-.image-padel { background-color: #6256a0; background-image: url("assets/padelbaan.jpg"); }
+.image-padel { background-color: #6256a0; background-image: url("assets/padelbaan.jpg"); background-position: center 32%; }
 .image-club { background-color: #a48a65; background-image: url("assets/clubterras.jpg"); }
 .story-copy { padding: 19px 21px 22px; }
 .story-copy h3 { font-size: 1.18rem; margin-top: 9px; }
@@ -130,7 +130,6 @@ h1, h2, h3 { line-height: 1.14; letter-spacing: -.033em; }
 .info-card { padding: 24px; }
 .info-card .badge { margin-bottom: 13px; }
 .lesson-card { border-top: 4px solid var(--brand-blue); }
-.lesson-card.neutral { border-top-color: #65616e; }
 .lesson-card .price { color: var(--brand-blue); font-weight: 750; margin-top: 12px; }
 .content-note { color: var(--muted); font-size: .88rem; margin-top: 17px; }
 .section-gap { margin-top: 39px; }
@@ -149,6 +148,8 @@ tbody td:last-child { color: var(--brand-blue); font-weight: 700; }
 .person-card { display: flex; align-items: center; gap: 12px; padding: 17px 19px; }
 .person-card h2, .person-card h3 { font-size: 1.07rem; letter-spacing: -.015em; }
 .person-card p { color: var(--muted); font-size: .86rem; margin-top: 4px; }
+.social-link > svg { margin-inline-start: auto; color: var(--brand-blue); }
+.social-link:hover h2 { text-decoration: underline; text-underline-offset: 3px; }
 .person-card .avatar { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 50%; flex: none; font-weight: 790; color: var(--brand-blue); }
 .control-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 23px; }
 .control-group button { min-height: 39px; border: 1px solid var(--line); border-radius: 8px; padding: 7px 13px; color: var(--ink); background: var(--white); font-size: .88rem; font-weight: 720; }
