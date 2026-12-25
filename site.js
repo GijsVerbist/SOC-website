@@ -11,6 +11,7 @@ const navigation = [
 ];
 
 const icons = {
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
   diagonal: '<path d="M6 18 18 6M8 6h10v10"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/>',
@@ -168,7 +169,7 @@ function tennis() {
     ['WV', 'neutral', 'Wannes Verbist', 'Tennistrainer - Initiator Tennis'],
     ['DP', 'neutral', 'Demi Paelinckx', 'Tennistrainer - Initiator Tennis'],
     ['GV', 'neutral', 'Gijs Verbist', 'Tennistrainer - Aspirant-Initiator Tennis'],
-    ['MV', 'neutral', 'Maxim Verhaert', 'Tennistrainer - Lil wanker'],
+    ['MV', 'neutral', 'Maxim Verhaert', 'Tennistrainer - Initiator Tennis'],
     ['DS', 'neutral', 'Dirk Samsom', 'Tennistrainer'],
     ['HVH', 'neutral', 'Hans Van Hasselt', 'Tennistrainer'],
     ['TV', 'neutral', 'Thibaut Vercauteren', 'Tennistrainer'],
@@ -351,21 +352,35 @@ function socials() {
 }
 
 function documents() {
-  const groups = [
-    ['book', 'brand', 'Reglementen & Statuten', ['Huishoudelijk Reglement SOC', 'Statuten Koninklijke SOC Tennis & Padel']],
-    ['card', 'clay', 'Inschrijvingen & Tarieven', ['Lidgeld & tarievenoverzicht']],
-    ['shield', 'brand', 'Verzekering & Ongevallen', ['Aangifteformulier sportongeval']],
+  const items = [
+    ['SOC Folder 2026'],
+    ['SOC Winterfolder 2026-27', 'soc-winterfolder-2026-27.pdf'],
+    ['SOC Tennis Reglement 2026', 'soc-tennis-reglement-2026.pdf'],
+    ['Aanvraag accommodatie', 'aanvraag-accommodatie.pdf'],
+    ['Toetredingsformulier Bezoekend lid', 'toetredingsformulier-bezoekend-lid.pdf'],
+    ['Privacy Verklaring', 'privacy-verklaring.pdf'],
   ];
   return pageLayout('Downloads & info', 'Clubdocumenten', 'Reglementen, formulieren en praktische clubinformatie op één plek.', `
-    ${note('De officiële bestanden zijn nog niet toegevoegd. Je kan ze via de club opvragen.')}
-    <div class="document-list">${groups.map(([symbol, tone, title, items]) => `
-      <section class="card document-card">
-        <h2>${tileIcon(symbol, tone)}${title}</h2>
-        <ul>${items.map((name) => `<li><strong>${name}</strong><a class="button subtle" href="mailto:${email}?subject=${encodeURIComponent(name)}" aria-label="Vraag ${name} op">${icon('mail', 16)} <span>Opvragen</span></a></li>`).join('')}</ul>
-      </section>`).join('')}</div>`, 'narrow');
+    <div class="card document-card document-list">
+      <ul>${items.map(([name, file]) => `
+        <li>
+          <strong>${name}</strong>
+          ${file ? `<a class="button subtle" href="assets/${file}" download aria-label="Download ${name} (pdf)">${icon('download', 16)} <span>Download</span></a>` : ''}
+        </li>`).join('')}</ul>
+    </div>`, 'narrow');
 }
 
 function contact() {
+  const people = [
+    ['Kathleen Vertommen', 'Voorzitter', ['Algemene aangelegenheden en coördinatie', 'Gemeente', 'Contracten', 'Sponsoring', 'Jeugdwerking']],
+    ['Florence ‘Flo’ Cornelis', 'Secretaris', ['Communicatie', 'PR & sociale media', 'Tennis Vlaanderen & sportongevallen', 'Events', 'Sponsoring']],
+    ['Christine ‘Toet’ Koevoets', 'Penningmeester', ['Infrastructuur']],
+    ['Filip ‘Flap’ Cornelissens', 'Bestuurder'],
+    ['Bart Goetschalckx', 'Ondervoorzitter', ['Sportraad', 'Verantwoordelijke interclub & tornooien tennis', 'Jeugdwerking', 'Events', 'Sponsoring']],
+    ['Gijs Verbist', 'Bestuurder', ['Verantwoordelijke interclub & tornooien padel', 'Jeugd', 'Events']],
+    ['Alex Roks', 'Bestuurder', ['IT & technische ondersteuning', 'Infrastructuur']],
+    ['Tom Geens', 'Verantwoordelijke tennisschool', ['Jeugdwerking']],
+  ];
   const roles = [
     ['bestuur', 'group', 'brand', 'Bestuur', 'Voor vragen aan het clubbestuur.', email],
     ['secretariaat', 'mail', 'brand', 'Secretariaat', 'Voor algemene clubvragen, lidmaatschap en administratie.', 'secretaris@soctennis.be'],
@@ -377,7 +392,7 @@ function contact() {
   return pageLayout('Contact', 'Contact & Wie is wie', 'Vind bij wie je terechtkan voor lessen, lidmaatschap, competitie of sponsoring.', `
     <div class="contact-grid">
       <section>
-        <h2 class="section-title">Wie is wie</h2>
+        <h2 class="section-title">Contact per onderwerp</h2>
         <div class="contact-list">${roles.map(([id, symbol, tone, title, detail, address]) => `
           <article id="${id}" class="card contact-card">
             ${tileIcon(symbol, tone)}
@@ -390,7 +405,18 @@ function contact() {
         <p><a href="${mapUrl}" target="_blank" rel="noopener">${clubAddress}</a></p>
         <a class="button subtle" href="${mapUrl}" target="_blank" rel="noopener">Bekijk op de kaart ${icon('diagonal', 17)}</a>
       </aside>
-    </div>`);
+    </div>
+    <section class="section-gap" aria-labelledby="team-heading">
+      <h2 id="team-heading" class="section-title">Wie is wie</h2>
+      <div class="grid three">
+        ${people.map(([name, role, duties = []]) => `
+          <article class="card info-card">
+            <h3>${name}</h3>
+            ${role ? `<p><strong>${role}</strong></p>` : ''}
+            ${duties.length ? `<ul class="profile-duties">${duties.map((duty) => `<li>${duty}</li>`).join('')}</ul>` : ''}
+          </article>`).join('')}
+      </div>
+    </section>`);
 }
 
 const views = { home, tennis, padel, competitie: competition, kalender: calendar, sponsors, socials, documenten: documents, contact };

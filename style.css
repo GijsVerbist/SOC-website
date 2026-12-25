@@ -188,6 +188,7 @@ tbody td:last-child { color: var(--brand-blue); font-weight: 700; }
 .document-card li + li { border-top: 1px solid var(--line); }
 .document-card li strong { font-size: .93rem; }
 .document-card .button { min-height: 37px; flex: none; font-size: .84rem; padding: 6px 9px; }
+.profile-duties { padding-inline-start: 1.1em; margin-top: 6px; color: var(--muted); font-size: .9rem; }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; gap: 26px; }
 .contact-card { display: flex; align-items: flex-start; gap: 12px; padding: 17px; scroll-margin-top: 89px; }
 .contact-card:target { border-color: #7361ed; box-shadow: 0 0 0 2px #a297fa; }
