@@ -156,6 +156,7 @@ tbody td:last-child { color: var(--brand-blue); font-weight: 700; }
 .control-group button[aria-pressed="true"], .control-group button[aria-selected="true"] { color: white; background: var(--brand-blue); border-color: var(--brand-blue); }
 .event-list, .document-card ul, .partner-list { padding: 0; list-style: none; }
 .event-list, .document-list, .contact-list { display: grid; gap: 13px; }
+#event-toggle { margin-top: 16px; }
 .event-card { display: flex; align-items: center; gap: 18px; padding: 15px 18px; }
 [data-page="kalender"] .eyebrow { color: var(--brand-blue); }
 .date-block, .event-card .badge { background: var(--brand-blue); color: white; }

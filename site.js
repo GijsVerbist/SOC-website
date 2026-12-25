@@ -159,24 +159,24 @@ function tennis() {
     ['Volwassenen', 'Afhankelijk van groepsgrootte'],
   ];
   const coaches = [
-    ['TG', 'brand', 'Tom Geens', 'Hoofdtrainer'],
-    ['WV', 'neutral', 'Wannes Verbist', 'Tennistrainer'],
-    ['DP', 'neutral', 'Demi Paelinckx', 'Tennistrainer'],
-    ['GV', 'neutral', 'Gijs Verbist', 'Tennistrainer'],
+    ['TG', 'brand', 'Tom Geens', 'Hoofdtrainer - Instructeur tennis'],
+    ['WV', 'neutral', 'Wannes Verbist', 'Tennistrainer - Initiator Tennis'],
+    ['DP', 'neutral', 'Demi Paelinckx', 'Tennistrainer - Initiator Tennis'],
+    ['GV', 'neutral', 'Gijs Verbist', 'Tennistrainer - Aspirant-Initiator Tennis'],
+    ['MV', 'neutral', 'Maxim Verhaert', 'Tennistrainer - Lil wanker'],
     ['DS', 'neutral', 'Dirk Samsom', 'Tennistrainer'],
     ['HVH', 'neutral', 'Hans Van Hasselt', 'Tennistrainer'],
-    ['MV', 'neutral', 'Maxim Verhaert', 'Tennistrainer'],
-    ['CDB', 'neutral', 'Christophe De Beleyr', 'Tennistrainer'],
-    ['AG', 'neutral', 'Arthur Geens', 'Tennistrainer'],
     ['TV', 'neutral', 'Thibaut Vercauteren', 'Tennistrainer'],
-    ['MS', 'neutral', 'Maxime Samsom', 'Tennistrainer'],
-    ['LS', 'neutral', 'Lotte Segers', 'Tennistrainer'],
-    ['NS', 'neutral', 'Nora Segers', 'Tennistrainer'],
-    ['AM', 'neutral', 'Annemie Maes', 'Tennistrainer'],
-    ['MS', 'neutral', 'Maarten Suys', 'Tennistrainer'],
-    ['OJ', 'neutral', 'Olivier Janssens', 'Tennistrainer'],
-    ['YC', 'neutral', 'Yaro Christiaensen', 'Tennistrainer'],
-    ['NV', 'neutral', 'Nio Verdickt', 'Tennistrainer'],
+    ['MS', 'neutral', 'Maxime Samsom', 'Tennistrainer - Initiator Tennis'],
+    ['LS', 'neutral', 'Lotte Segers', 'Tennistrainer - Initiator Tennis'],
+    ['NS', 'neutral', 'Nora Segers', 'Tennistrainer - Initiator Tennis'],
+    ['CDB', 'neutral', 'Christophe De Beleyr', 'Tennistrainer - Initiator Tennis'],
+    ['AM', 'neutral', 'Annemie Maes', 'Tennistrainer - Initiator Tennis'],
+    ['AG', 'neutral', 'Arthur Geens', 'Tennistrainer - Initiator Tennis'],
+    ['MS', 'neutral', 'Maarten Suys', 'Tennistrainer - Start2Coach Tennis'],
+    ['OJ', 'neutral', 'Olivier Janssens', 'Tennistrainer - Start2Coach Tennis'],
+    ['YC', 'neutral', 'Yaro Christiaensen', 'Tennistrainer - Start2Coach Tennis'],
+    ['NV', 'neutral', 'Nio Verdickt', 'Tennistrainer - Start2Coach Tennis'],
     ['JG', 'neutral', 'Jules Geens', 'Tennistrainer'],
     ['MC', 'neutral', 'Maxim Cornelissens', 'Tennistrainer'],
   ];
@@ -247,25 +247,33 @@ function competition() {
 
 const filters = [['alles', 'Alles'], ['tennis', 'Tennis'], ['padel', 'Padel'], ['sociaal', 'Feest/Sociaal']];
 const events = [
-  ['sociaal', 'JAN', '16', '2026-01-16', 'Nieuwjaarsreceptie & Clubquiz', '19:30 · Clubhuis Koninklijke SOC'],
-  ['padel', 'FEB', '07', '2026-02-07', 'Winter Padel Americana', '13:00 · Padelvelden'],
-  ['tennis', 'APR', '18', '2026-04-18', 'Start Voorjaarsinterclub', 'Hele dag · Gravelterreinen'],
-  ['sociaal', 'JUN', '27', '2026-06-27', 'Zomer-BBQ & Gezinsdag', '14:00 · Terras & clubhuis'],
+  ['sociaal', 'JAN', '10', '2027-01-10', 'Algemene vergadering + nieuwjaarsreceptie', '10 januari'],
+  ['padel', 'MRT', '12', '2027-03-12', 'Start padelinterclub', '12 maart'],
+  ['tennis', 'APR', '05', '2027-04-05', 'Paaskamp 2027', '5 april-9 april'],
+  ['tennis', 'APR', '05', '2027-04-05', 'Volwassenstage april 2027', '5 april-9 april'],
+  ['tennis', 'APR', '09', '2027-04-09', 'Fundays', '9 april'],
+  ['tennis', 'APR', '12', '2027-04-12', 'Lentelessen tennis 2027', '12 april-30 juni'],
+  ['tennis', 'APR', '16', '2027-04-16', 'Start tennisinterclub', '16 april'],
+  ['tennis', 'JUL', '05', '2027-07-05', 'Zomerkamp juli 2027', '5 juli-9 juli'],
+  ['tennis', 'AUG', '23', '2027-08-23', 'Zomerkamp augustus 2027', '23 augustus-27 augustus'],
+  ['tennis', 'AUG', '27', '2027-08-27', 'One Point Slam', '27 augustus'],
 ];
 
 function calendar() {
-  return pageLayout('Agenda', 'Clubkalender', 'Voorbeeldagenda 2026 met interclubdagen, tornooien en clubactiviteiten.', `
+  return pageLayout('Agenda', 'Clubkalender', 'Bekijk de lessen, interclub en andere clubactiviteiten van 2027.', `
     <div class="control-group" role="group" aria-label="Filter op categorie">
       ${filters.map(([id, label]) => `<button type="button" data-filter="${id}" aria-pressed="${id === 'alles'}">${label}</button>`).join('')}
     </div>
     <p id="event-status" class="visually-hidden" role="status"></p>
-    <ul class="event-list">
+    <p id="event-empty" class="content-note" hidden>Er staan geen activiteiten in deze categorie.</p>
+    <ul id="event-list" class="event-list">
       ${events.map(([id, month, day, date, title, details]) => `
         <li class="card event-card" data-category="${id}">
           <time class="date-block" datetime="${date}"><span>${month}</span><strong>${day}</strong></time>
           <div><span class="badge">${filters.find(([filter]) => filter === id)[1]}</span><h2>${title}</h2><p>${details}</p></div>
         </li>`).join('')}
-    </ul>`, 'narrow');
+    </ul>
+    <button id="event-toggle" class="button subtle" type="button" aria-controls="event-list" aria-expanded="false" hidden>Toon alle activiteiten</button>`, 'narrow');
 }
 
 function sponsors() {
@@ -397,18 +405,44 @@ if (page === 'competitie') {
 if (page === 'kalender') {
   const filterButtons = [...document.querySelectorAll('[data-filter]')];
   const eventCards = [...document.querySelectorAll('[data-category]')];
+  const eventToggle = document.querySelector('#event-toggle');
+  const eventStatus = document.querySelector('#event-status');
+  const eventEmpty = document.querySelector('#event-empty');
+  const eventLimit = 5;
+  let activeFilter = 'alles';
+  let showAll = false;
 
-  function applyFilter(filter) {
-    for (const control of filterButtons) {
-      control.setAttribute('aria-pressed', String(control.dataset.filter === filter));
-    }
+  function updateEvents() {
     let count = 0;
     for (const card of eventCards) {
-      card.hidden = filter !== 'alles' && card.dataset.category !== filter;
-      if (!card.hidden) count++;
+      const matchesFilter = activeFilter === 'alles' || card.dataset.category === activeFilter;
+      if (matchesFilter) count++;
+      card.hidden = !matchesFilter || (!showAll && count > eventLimit);
     }
-    document.querySelector('#event-status').textContent = count === 1 ? '1 activiteit' : `${count} activiteiten`;
+
+    const visibleCount = showAll ? count : Math.min(count, eventLimit);
+    eventStatus.textContent = visibleCount < count
+      ? `${visibleCount} van ${count} activiteiten`
+      : `${count} ${count === 1 ? 'activiteit' : 'activiteiten'}`;
+    eventEmpty.hidden = count !== 0;
+    eventToggle.hidden = count <= eventLimit;
+    eventToggle.setAttribute('aria-expanded', String(showAll && !eventToggle.hidden));
+    eventToggle.textContent = showAll ? 'Toon minder activiteiten' : 'Toon alle activiteiten';
   }
+
+  function applyFilter(filter) {
+    if (filter !== activeFilter) showAll = false;
+    activeFilter = filter;
+    for (const control of filterButtons) {
+      control.setAttribute('aria-pressed', String(control.dataset.filter === activeFilter));
+    }
+    updateEvents();
+  }
+
+  eventToggle.addEventListener('click', () => {
+    showAll = !showAll;
+    updateEvents();
+  });
 
   function filterFromHash() {
     const category = window.location.hash.slice(1);
