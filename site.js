@@ -42,7 +42,7 @@ const clubAddress = 'Bredabaan 1157, 2930 Brasschaat';
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clubAddress)}`;
 
 const brand = `<a class="brand" href="index.html" aria-label="Koninklijke SOC Tennis & Padel, home">
-  <img src="assets/logo-soc.png" alt="" width="567" height="263">
+  <img src="assets/logo-soc-blauw.png" alt="" width="150" height="150">
 </a>`;
 
 document.querySelector('#site-header').innerHTML = `
@@ -122,7 +122,7 @@ function home() {
           <h2>${icon('group', 19)} Onze club in cijfers</h2>
           <dl>
             <div><dt>Verlichte gravelterreinen</dt><dd>5</dd></div>
-            <div><dt>Outdoor padelvelden</dt><dd>2</dd></div>
+            <div><dt>Verlichte outdoor padelvelden</dt><dd>2</dd></div>
             <div><dt>Leden & jeugdspelers</dt><dd>350+</dd></div>
             <div><dt>Interclubploegen</dt><dd>15+</dd></div>
           </dl>
@@ -235,6 +235,7 @@ const interclub = [
   ['Tennis', 'clay', 'Dames', 'Onze 2 damesploegen verdedigen de clubkleuren op de tennisbaan.'],
   ['Tennis', 'brand', 'Heren', 'Met 11 herenploegen is SOC goed vertegenwoordigd in de tennisinterclub.'],
   ['Tennis', 'neutral', 'Gemengd', 'In 2 gemengde ploegen spelen dames en heren samen voor SOC.'],
+  ['Tennis', 'brand', 'Jeugdploegen', 'Onze jeugdspelers komen voor SOC uit in de tennisinterclub.'],
   ['Padel', 'brand', 'Padel heren', 'Onze 4 herenploegen nemen het op de padelbaan op tegen spelers van andere clubs.'],
 ];
 
@@ -337,6 +338,7 @@ function socials() {
     ['tennis', 'Tennis op gravel', 'Tennis'],
     ['padel', 'Samen op de padelbaan', 'Padel'],
     ['club', 'Gezelligheid op het clubterras', 'Clubleven'],
+    ['youth', 'Jeugdkampen', 'Tennis'],
   ];
   return pageLayout('Blijf op de hoogte', 'Volg Koninklijke SOC online', 'Clubnieuws, sfeerbeelden en updates van de club.', `
     <div class="grid three">
@@ -347,7 +349,7 @@ function socials() {
     </div>
     <section class="section-gap">
       <h2 class="section-title">Sfeerbeelden</h2>
-      <div class="grid three">${posts.map(([position, title, label]) => `<article class="card story-card">${storyImage(position)}<div class="story-copy">${badge(label)}<h3>${title}</h3></div></article>`).join('')}</div>
+      <div class="grid two social-gallery">${posts.map(([position, title, label]) => `<article class="card story-card">${storyImage(position)}<div class="story-copy">${badge(label)}<h3>${title}</h3></div></article>`).join('')}</div>
     </section>`);
 }
 
