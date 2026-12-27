@@ -1,13 +1,12 @@
 const navigation = [
   ['home', 'Home', 'index.html'],
-  ['tennis', 'Tennis', 'tennis.html'],
-  ['padel', 'Padel', 'padel.html'],
+  ['lid-worden', 'Lid worden', 'lid-worden.html'],
+  ['lessen', 'Lessen/Tennisschool', 'lessen.html'],
   ['competitie', 'Competitie', 'competitie.html'],
   ['kalender', 'Kalender', 'kalender.html'],
   ['sponsors', 'Sponsors', 'sponsors.html'],
   ['socials', 'Socials', 'socials.html'],
   ['documenten', 'Documenten', 'documenten.html'],
-  ['contact', 'Contact & Wie is wie', 'contact.html'],
 ];
 
 const icons = {
@@ -36,8 +35,11 @@ function icon(name, size = 20) {
 }
 
 const page = document.body.dataset.page;
+const isLessonsPage = ['lessen', 'tennis', 'padel'].includes(page);
+const hasSportTabs = isLessonsPage || page === 'lid-worden';
 const email = 'info@soctennis.be';
 const padelEmail = 'padel@soctennis.be';
+const springTennisHref = 'https://www.tennisenpadelvlaanderen.be/evenement-item?eventId=118213&amp;clubId=2357';
 const clubAddress = 'Bredabaan 1157, 2930 Brasschaat';
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clubAddress)}`;
 
@@ -50,14 +52,20 @@ document.querySelector('#site-header').innerHTML = `
     ${brand}
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="hoofdnavigatie">${icon('menu')} <span>Menu</span></button>
     <nav id="hoofdnavigatie" class="main-nav" aria-label="Hoofdnavigatie">
-      ${navigation.map(([id, label, href]) => `<a href="${href}"${id === page ? ' aria-current="page"' : ''}${id === 'contact' ? ' class="nav-contact"' : ''}>${label}${id === 'contact' ? icon('diagonal', 15) : ''}</a>`).join('')}
+      <div class="nav-pages">
+        ${navigation.map(([id, label, href]) => `<a href="${href}"${(id === page || (id === 'lessen' && isLessonsPage)) ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
+      </div>
+      <div class="nav-actions">
+        <a class="nav-action" href="https://www.tennisenpadelvlaanderen.be/nl/clubdashboard/reserveer-een-terrein?clubId=2357" target="_blank" rel="noopener" aria-label="Veld reserveren (opent in een nieuw tabblad)">Veld reserveren ${icon('diagonal', 15)}</a>
+        <a class="nav-contact" href="contact.html"${page === 'contact' ? ' aria-current="page"' : ''}>Contact & Wie is wie ${icon('diagonal', 15)}</a>
+      </div>
     </nav>
   </div>`;
 
 document.querySelector('#site-footer').innerHTML = `
   <div class="wrap footer-bottom">
-    <a href="${mapUrl}" target="_blank" rel="noopener">${clubAddress}</a>
-    <a href="mailto:${email}">${email}</a>
+    <a href="${mapUrl}" target="_blank" rel="noopener">${icon('pin', 14)} <span>${clubAddress}</span></a>
+    <a href="mailto:${email}">${icon('mail', 14)} <span>${email}</span></a>
     <span class="footer-copyright">© Koninklijke SOC Tennis & Padel</span>
   </div>`;
 
@@ -73,7 +81,7 @@ document.addEventListener('keydown', (event) => {
     menu.focus();
   }
 });
-window.matchMedia('(min-width: 1001px)').addEventListener('change', ({ matches }) => {
+window.matchMedia('(min-width: 1141px)').addEventListener('change', ({ matches }) => {
   if (matches) setMenu(false);
 });
 
@@ -105,8 +113,8 @@ function home() {
     .slice(0, 3);
 
   const features = [
-    ['tennis', 'brand', 'Tennislessen', 'Van kids-tennis tot competitie. Ontdek de lessenreeksen, trainers en richtprijzen.', 'tennis.html'],
-    ['padel', 'brand', 'Padellessen', 'Leer de basis, train in groep of scherp je techniek aan met een padelcoach.', 'padel.html'],
+    ['tennis', 'brand', 'Tennislessen', 'Van kids-tennis tot competitie. Ontdek de lessenreeksen, trainers en richtprijzen.', 'lessen.html#tennis'],
+    ['padel', 'brand', 'Padellessen', 'Leer de basis, train in groep of scherp je techniek aan met een padelcoach.', 'lessen.html#padel'],
     ['cup', 'clay', 'Competitie & Tornooien', 'Van interclub tot clubkampioenschap. Ontdek hoe je kan meespelen.', 'competitie.html'],
   ];
   return `
@@ -155,7 +163,7 @@ function home() {
 
 function tennis() {
   const seasons = [
-    ['Voorjaar', 'brand', 'Lentelessen 2027 (9 weken)', 'Van april tot juni op onze gravelterreinen.', 'https://www.tennisenpadelvlaanderen.be/evenement-item?eventId=118213&amp;clubId=2357'],
+    ['Voorjaar', 'brand', 'Lentelessen 2027 (9 weken)', 'Van april tot juni op onze gravelterreinen.', springTennisHref],
     ['Zomer', 'clay', 'Zomerstages & kampen', 'Jeugdstages in juli en augustus, met tennis en sportieve spelletjes.', 'https://www.tennisenpadelvlaanderen.be/nl/clubdashboard/club-evenementen?clubId=2357'],
     ['Winter', 'neutral', 'Winterlessen 2026-2027 (volzet)', 'Van september tot maart, met vaste trainingsmomenten voor jeugd en volwassenen.'],
   ];
@@ -186,7 +194,11 @@ function tennis() {
     ['JG', 'neutral', 'Jules Geens', 'Tennistrainer'],
     ['MC', 'neutral', 'Maxim Cornelissens', 'Tennistrainer'],
   ];
-  return pageLayout('Tennisopleiding', 'Tennislessen op SOC', 'Van je eerste opslag tot wedstrijdtraining. Ontdek het lesaanbod voor kinderen, jongeren en volwassenen.', `
+  return `
+    <div class="page-heading">
+      <h2 class="section-title">Tennislessen op SOC</h2>
+      <p class="intro">Van je eerste opslag tot wedstrijdtraining. Ontdek het lesaanbod voor kinderen, jongeren en volwassenen.</p>
+    </div>
     <div class="grid three">
       ${seasons.map(([label, tone, title, description, href]) => `
         <article class="card info-card">
@@ -208,11 +220,15 @@ function tennis() {
       <h2 class="section-title">Onze tennistrainers onder leiding van Tom Geens</h2>
       <div class="grid three">${coaches.map(([initials, tone, name, role]) => `<article class="card person-card"><span class="avatar ${tone}" aria-hidden="true">${initials}</span><div><h3>${name}</h3><p>${role}</p></div></article>`).join('')}</div>
     </section>
-    ${callout('Interesse in tennisles?', 'Vraag naar de actuele reeksen en inschrijfmogelijkheden.', button('Vraag naar tennislessen', 'contact.html#tennis'), true)}`);
+    ${callout('Interesse in tennisles?', 'Vraag naar de actuele reeksen en inschrijfmogelijkheden.', button('Vraag naar tennislessen', 'contact.html#tennis'), true)}`;
 }
 
 function padel() {
-  return pageLayout('Padelopleiding', 'Padellessen op SOC', 'Wil je padelles volgen? Mail ons je interesse. We bekijken of je bij een groep kunt aansluiten of hoe we een les voor jou kunnen organiseren.', `
+  return `
+    <div class="page-heading">
+      <h2 class="section-title">Padellessen op SOC</h2>
+      <p class="intro">Wil je padelles volgen? Mail ons je interesse. We bekijken of je bij een groep kunt aansluiten of hoe we een les voor jou kunnen organiseren.</p>
+    </div>
     <div class="grid three">
       <article class="card info-card lesson-card">
         <h2>Groepsles of privéles</h2>
@@ -228,7 +244,30 @@ function padel() {
         <p>Zodra de groep gevormd is, maken we een WhatsApp-groep aan met de spelers en de padeltrainer. Daar kunnen jullie de lesmomenten afspreken.</p>
       </article>
     </div>
-    ${callout('Aanmelden voor padelles', 'Vermeld je telefoonnummer in je e-mail, zodat we je makkelijk aan de WhatsApp-groep kunnen toevoegen.', button(padelEmail, `mailto:${padelEmail}?subject=Interesse%20in%20padelles`, 'primary', 'mail'), true)}`);
+    ${callout('Aanmelden voor padelles', 'Vermeld je telefoonnummer in je e-mail, zodat we je makkelijk aan de WhatsApp-groep kunnen toevoegen.', button(padelEmail, `mailto:${padelEmail}?subject=Interesse%20in%20padelles`, 'primary', 'mail'), true)}`;
+}
+
+function selectedSport() {
+  const hash = window.location.hash.slice(1);
+  if (hash === 'tennis' || hash === 'padel') return hash;
+  return page === 'padel' ? 'padel' : 'tennis';
+}
+
+function sportTabs(tennisContent, padelContent) {
+  const sports = [['tennis', 'Tennis', tennisContent], ['padel', 'Padel', padelContent]];
+  const selected = selectedSport();
+  return `
+    <div class="control-group" role="tablist" aria-label="Sport">
+      ${sports.map(([id, label]) => `<button id="tab-${id}" type="button" value="${id}" role="tab" aria-controls="paneel-${id}" aria-selected="${id === selected}" tabindex="${id === selected ? 0 : -1}">${label}</button>`).join('')}
+    </div>
+    ${sports.map(([id, , render]) => `
+      <section id="paneel-${id}" role="tabpanel" aria-labelledby="tab-${id}" tabindex="0"${id === selected ? '' : ' hidden'}>
+        ${render()}
+      </section>`).join('')}`;
+}
+
+function lessons() {
+  return pageLayout('Tennis & padel', 'Lessen & Tennisschool', 'Bekijk het lesaanbod en de inschrijfmogelijkheden voor tennis en padel.', sportTabs(tennis, padel));
 }
 
 const interclub = [
@@ -265,20 +304,20 @@ function competition() {
 
 const filters = [['alles', 'Alles'], ['tennis', 'Tennis'], ['padel', 'Padel'], ['tornooien', 'Tornooien'], ['sociaal', 'Feest/Sociaal']];
 const events = [
-  ['sociaal', 'JAN', '10', '2027-01-10', 'Algemene vergadering + nieuwjaarsreceptie', '10 januari'],
-  ['padel', 'MRT', '12', '2027-03-12', 'Start padelinterclub', '12 maart'],
+  ['sociaal', 'JAN', '10', '2027-01-10', 'Algemene vergadering + nieuwjaarsreceptie', '10 januari', '', false],
+  ['padel', 'MRT', '12', '2027-03-12', 'Start padelinterclub', '12 maart', '', false],
   ['padel', 'MRT', '22', '2027-03-22', '9e Padeltornooi', '22 maart-27 maart', 'tornooien'],
-  ['tennis', 'APR', '05', '2027-04-05', 'Paaskamp 2027', '5 april-9 april'],
-  ['tennis', 'APR', '05', '2027-04-05', 'Volwassenstage april 2027', '5 april-9 april'],
+  ['tennis', 'APR', '05', '2027-04-05', 'Paaskamp 2027', '5 april-9 april', '', 'https://www.tennisenpadelvlaanderen.be/evenement-item?eventId=118210&amp;clubId=2357'],
+  ['tennis', 'APR', '05', '2027-04-05', 'Volwassenstage april 2027', '5 april-9 april', '', 'https://www.tennisenpadelvlaanderen.be/evenement-item?eventId=118248&amp;clubId=2357'],
   ['tennis', 'APR', '09', '2027-04-09', 'Tennis Fundays Kids SOC 2027', '9 april', 'tornooien'],
-  ['tennis', 'APR', '12', '2027-04-12', 'Lentelessen tennis 2027', '12 april-30 juni'],
-  ['tennis', 'APR', '16', '2027-04-16', 'Start tennisinterclub', '16 april'],
-  ['tennis', 'JUL', '05', '2027-07-05', 'Zomerkamp juli 2027', '5 juli-9 juli'],
+  ['tennis', 'APR', '12', '2027-04-12', 'Lentelessen tennis 2027', '12 april-30 juni', '', springTennisHref],
+  ['tennis', 'APR', '16', '2027-04-16', 'Start tennisinterclub', '16 april', '', false],
+  ['tennis', 'JUL', '05', '2027-07-05', 'Zomerkamp juli 2027', '5 juli-9 juli', '', 'https://www.tennisenpadelvlaanderen.be/evenement-item?eventId=118211&amp;clubId=2357'],
   ['tennis', 'JUL', '16', '2027-07-16', 'Enkeltornooi 2027 KON SOC Tennis', '16 juli-25 juli', 'tornooien'],
   ['padel', 'JUL', '19', '2027-07-19', '10e padeltornooi', '19 juli-24 juli', 'tornooien'],
   ['tennis', 'JUL', '30', '2027-07-30', 'Dubbeltornooi 2027 KON SOC Tennis', '30 juli-8 augustus', 'tornooien'],
   ['tennis', 'AUG', '11', '2027-08-11', 'Jeugdtornooi Small 2027 KON SOC Tennis', '11 augustus-14 augustus', 'tornooien'],
-  ['tennis', 'AUG', '23', '2027-08-23', 'Zomerkamp augustus 2027', '23 augustus-27 augustus'],
+  ['tennis', 'AUG', '23', '2027-08-23', 'Zomerkamp augustus 2027', '23 augustus-27 augustus', '', 'https://www.tennisenpadelvlaanderen.be/evenement-item?eventId=118212&amp;clubId=2357'],
   ['tennis', 'AUG', '25', '2027-08-25', 'Dubbel Tornooi Small 2027 KON SOC Tennis', '25 augustus-29 augustus', 'tornooien'],
   ['tennis', 'AUG', '27', '2027-08-27', 'One Point Slam', '27 augustus'],
 ];
@@ -291,10 +330,13 @@ function calendar() {
     <p id="event-status" class="visually-hidden" role="status"></p>
     <p id="event-empty" class="content-note" hidden>Er staan geen activiteiten in deze categorie.</p>
     <ul id="event-list" class="event-list">
-      ${events.map(([id, month, day, date, title, details, type = '']) => `
+      ${events.map(([id, month, day, date, title, details, type = '', registrationUrl]) => `
         <li class="card event-card" data-category="${id}" data-event-type="${type}">
           <time class="date-block" datetime="${date}"><span>${month}</span><strong>${day}</strong></time>
           <div><span class="badge">${filters.find(([filter]) => filter === id)[1]}</span><h2>${title}</h2><p>${details}</p></div>
+          ${registrationUrl === false ? '' : registrationUrl
+            ? `<a class="button subtle" href="${registrationUrl}" target="_blank" rel="noopener" aria-label="Inschrijven voor ${title} (opent in een nieuw tabblad)">Inschrijven</a>`
+            : `<button class="button subtle" type="button" disabled aria-label="Inschrijven voor ${title} (link volgt)">Inschrijven</button>`}
         </li>`).join('')}
     </ul>
     <button id="event-toggle" class="button subtle" type="button" aria-controls="event-list" aria-expanded="false" hidden>Toon alle activiteiten</button>`, 'narrow');
@@ -369,7 +411,65 @@ function documents() {
           <strong>${name}</strong>
           ${file ? `<a class="button subtle" href="assets/${file}" download aria-label="Download ${name} (pdf)">${icon('download', 16)} <span>Download</span></a>` : ''}
         </li>`).join('')}</ul>
-    </div>`, 'narrow');
+    </div>
+    <section class="card info-card section-gap" aria-labelledby="document-info-heading">
+      <h2 id="document-info-heading">Info</h2>
+      <p>Handleidingen verschijnen hier zodra ze beschikbaar zijn.</p>
+    </section>`, 'narrow');
+}
+
+const youthComboMembership = ['Combi jeugd 12 t.e.m. 17 jaar (tennis & padel)', '01/01/2010 – 31/12/2015', '1', 150];
+const adultComboMembership = ['Combi volwassenen (tennis & padel)', '01/01/1930 – 31/12/2009', '1', 280];
+const familyComboMembership = ['Combi-familieabonnement (tennis & padel)', '01/01/1930 – 31/12/2009', '3–99', 950];
+
+function tennisMemberships() {
+  return membershipRates('Tennis', 1, [
+    ['Tennis jeugd t.e.m. 8 jaar', '01/01/2019 – 31/12/2024', '1', 35],
+    ['Tennis jeugd 9 t.e.m. 11 jaar', '01/01/2016 – 31/12/2018', '1', 55],
+    youthComboMembership,
+    ['Tennis jeugd 12 t.e.m. 17 jaar', '01/01/2010 – 31/12/2015', '1', 85],
+    adultComboMembership,
+    ['Tennis volwassenen (vanaf 18 jaar)', '01/01/1930 – 31/12/2009', '1', 160],
+    familyComboMembership,
+    ['Familieabonnement tennis', '01/01/1930 – 31/12/2024', '3–99', 445],
+  ]);
+}
+
+function padelMemberships() {
+  return membershipRates('Padel', 2, [
+    ['Padel jeugd t.e.m. 8 jaar', '01/01/2019 – 31/12/2024', '1', 50],
+    ['Padel jeugd 9 t.e.m. 11 jaar', '01/01/2016 – 31/12/2018', '1', 75],
+    youthComboMembership,
+    ['Padel jeugd 12 t.e.m. 17 jaar', '01/01/2010 – 31/12/2015', '1', 105],
+    adultComboMembership,
+    ['Padel volwassenen (vanaf 18 jaar)', '01/01/1930 – 31/12/2009', '1', 210],
+    familyComboMembership,
+    ['Familieabonnement padel', '01/01/1930 – 31/12/2024', '3–99', 550],
+  ]);
+}
+
+function membershipRates(sport, sportId, rates) {
+  const headingId = `${sport.toLowerCase()}-membership-rates`;
+  return `
+    <section class="card table-card membership-rates">
+      <h2 id="${headingId}">${sport}lidmaatschappen seizoen 2027</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="${headingId}">
+        <table>
+          <thead><tr><th scope="col">Lidmaatschap</th><th scope="col">Geboortedatum</th><th scope="col">Aantal leden</th><th scope="col">Prijs</th></tr></thead>
+          <tbody>${rates.map(([name, birthDates, members, price]) => `
+            <tr><th scope="row">${name}</th><td>${birthDates}</td><td>${members}</td><td>€ ${price}</td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </section>
+    <div class="actions">
+      <a class="button primary" href="https://www.tennisenpadelvlaanderen.be/clubdashboard/abonnementen?clubId=2357&amp;sportId=${sportId}" target="_blank" rel="noopener" aria-label="Inschrijven voor ${sport} (opent in een nieuw tabblad)">Inschrijven ${icon('diagonal', 17)}</a>
+    </div>`;
+}
+
+function membership() {
+  return pageLayout('Lidmaatschap', 'Lid worden', 'Bekijk de abonnementen voor tennis en padel bij Koninklijke SOC.', `
+    ${sportTabs(tennisMemberships, padelMemberships)}
+    <p class="content-note">Vragen over lidmaatschap? ${textLink('Contacteer het secretariaat', 'contact.html#secretariaat')}</p>`, 'narrow');
 }
 
 function contact() {
@@ -421,23 +521,28 @@ function contact() {
     </section>`);
 }
 
-const views = { home, tennis, padel, competitie: competition, kalender: calendar, sponsors, socials, documenten: documents, contact };
+const views = { home, lessen: lessons, tennis: lessons, padel: lessons, competitie: competition, kalender: calendar, sponsors, socials, documenten: documents, 'lid-worden': membership, contact };
 document.querySelector('#inhoud').innerHTML = views[page]();
 
-if (page === 'competitie') {
+if (page === 'competitie' || hasSportTabs) {
   const tabs = [...document.querySelectorAll('[role="tab"]')];
 
-  function activateTab(active) {
+  function activateTab(active, updateHash = false) {
     for (const tab of tabs) {
       const selected = tab === active;
       tab.setAttribute('aria-selected', String(selected));
       tab.tabIndex = selected ? 0 : -1;
       document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
     }
+    if (updateHash && hasSportTabs) history.replaceState(null, '', `#${active.value}`);
+  }
+
+  if (hasSportTabs) {
+    window.addEventListener('hashchange', () => activateTab(tabs.find((tab) => tab.value === selectedSport())));
   }
 
   for (const tab of tabs) {
-    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('click', () => activateTab(tab, true));
     tab.addEventListener('keydown', (event) => {
       const index = tabs.indexOf(tab);
       const targets = {
@@ -449,7 +554,7 @@ if (page === 'competitie') {
       const target = targets[event.key];
       if (!target) return;
       event.preventDefault();
-      activateTab(target);
+      activateTab(target, true);
       target.focus();
     });
   }
