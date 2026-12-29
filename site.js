@@ -115,7 +115,7 @@ function home() {
   const features = [
     ['tennis', 'brand', 'Tennislessen', 'Van kids-tennis tot competitie. Ontdek de lessenreeksen, trainers en richtprijzen.', 'lessen.html#tennis'],
     ['padel', 'brand', 'Padellessen', 'Leer de basis, train in groep of scherp je techniek aan met een padelcoach.', 'lessen.html#padel'],
-    ['cup', 'clay', 'Competitie & Tornooien', 'Van interclub tot clubkampioenschap. Ontdek hoe je kan meespelen.', 'competitie.html'],
+    ['cup', 'clay', 'Competitie & Tornooien', 'Speel mee in een interclubploeg of schrijf je in voor een tornooi.', 'competitie.html'],
   ];
   return `
     <section class="hero">
@@ -129,7 +129,14 @@ function home() {
         <aside class="club-stats" aria-label="Onze club in cijfers">
           <h2>${icon('group', 19)} Onze club in cijfers</h2>
           <dl>
-            <div><dt>Verlichte gravelterreinen</dt><dd>5</dd></div>
+            <div class="ace-card">
+              <dt>Verlichte gravelterreinen</dt>
+              <dd>
+                <button class="ace-trigger" type="button" aria-label="5 verlichte gravelterreinen">5</button>
+                <span class="ace-ball" aria-hidden="true">${icon('tennis', 19)}</span>
+                <span class="ace-message" role="status"></span>
+              </dd>
+            </div>
             <div><dt>Verlichte outdoor padelvelden</dt><dd>2</dd></div>
             <div><dt>Leden & jeugdspelers</dt><dd>350+</dd></div>
             <div><dt>Interclubploegen</dt><dd>15+</dd></div>
@@ -413,8 +420,16 @@ function documents() {
         </li>`).join('')}</ul>
     </div>
     <section class="card info-card section-gap" aria-labelledby="document-info-heading">
-      <h2 id="document-info-heading">Info</h2>
-      <p>Handleidingen verschijnen hier zodra ze beschikbaar zijn.</p>
+      <h2 id="document-info-heading">Handleidingen</h2>
+      <p>Deze video toont stap voor stap hoe je lid wordt van Koninklijke SOC Tennis &amp; Padel via Tennis en Padel Vlaanderen. Nog vragen? ${textLink('Contacteer de secretaris', 'contact.html#secretariaat')}</p>
+      <iframe class="guide-video"
+        src="https://www.youtube-nocookie.com/embed/tVp85k3K3tE"
+        title="Videohandleiding"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+      <p><a class="text-link" href="https://www.youtube.com/watch?v=tVp85k3K3tE" target="_blank" rel="noopener" aria-label="Bekijk op YouTube (opent in een nieuw tabblad)">Bekijk op YouTube ${icon('diagonal', 15)}</a></p>
     </section>`, 'narrow');
 }
 
@@ -463,6 +478,7 @@ function membershipRates(sport, sportId, rates) {
     </section>
     <div class="actions">
       <a class="button primary" href="https://www.tennisenpadelvlaanderen.be/clubdashboard/abonnementen?clubId=2357&amp;sportId=${sportId}" target="_blank" rel="noopener" aria-label="Inschrijven voor ${sport} (opent in een nieuw tabblad)">Inschrijven ${icon('diagonal', 17)}</a>
+      ${button('Bekijk de videohandleiding', 'documenten.html#document-info-heading')}
     </div>`;
 }
 
@@ -523,6 +539,27 @@ function contact() {
 
 const views = { home, lessen: lessons, tennis: lessons, padel: lessons, competitie: competition, kalender: calendar, sponsors, socials, documenten: documents, 'lid-worden': membership, contact };
 document.querySelector('#inhoud').innerHTML = views[page]();
+
+if (page === 'home') {
+  const aceCard = document.querySelector('.ace-card');
+  const aceTrigger = aceCard.querySelector('.ace-trigger');
+  const aceMessage = aceCard.querySelector('.ace-message');
+  let aceClicks = 0;
+
+  aceTrigger.addEventListener('click', () => {
+    if (aceCard.classList.contains('is-playing')) return;
+    aceClicks += 1;
+    if (aceClicks < 3) return;
+
+    aceClicks = 0;
+    aceCard.classList.add('is-playing');
+    aceMessage.textContent = 'Ace!';
+    window.setTimeout(() => {
+      aceCard.classList.remove('is-playing');
+      aceMessage.textContent = '';
+    }, 1700);
+  });
+}
 
 if (page === 'competitie' || hasSportTabs) {
   const tabs = [...document.querySelectorAll('[role="tab"]')];

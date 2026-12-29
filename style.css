@@ -99,6 +99,24 @@ h1, h2, h3 { line-height: 1.14; letter-spacing: -.033em; }
 .club-stats dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; background: rgb(255 255 255 / 10%); border: 1px solid rgb(255 255 255 / 14%); padding: 10px 11px 11px; border-radius: 11px; }
 .club-stats dt { font-size: .72rem; color: #f1eeff; line-height: 1.25; }
 .club-stats dd { font-weight: 800; font-size: 1.85rem; line-height: 1.05; margin-bottom: 4px; letter-spacing: -.06em; }
+.ace-card { position: relative; }
+.ace-trigger { padding: 0; border: 0; border-radius: 2px; background: transparent; color: inherit; letter-spacing: inherit; }
+.ace-ball, .ace-message { position: absolute; pointer-events: none; }
+.ace-ball { z-index: 1; visibility: hidden; color: #d7f44e; filter: drop-shadow(0 1px 2px #1c1730); }
+.ace-ball circle { fill: currentColor; }
+.ace-ball path { stroke: #3c4920; }
+.ace-message { top: 9px; right: 9px; padding: 4px 7px; border-radius: 5px; background: #d7f44e; color: #1c1730; font-size: .88rem; letter-spacing: normal; opacity: 0; }
+.ace-card.is-playing .ace-ball { visibility: visible; animation: ace-bounce 950ms linear both; }
+.ace-card.is-playing .ace-message { opacity: 1; }
+@keyframes ace-bounce {
+  0% { left: 16%; top: 20%; transform: rotate(0deg); }
+  21% { left: 32%; top: 68%; transform: rotate(80deg); animation-timing-function: ease-out; }
+  39% { left: 46%; top: 26%; transform: rotate(145deg); animation-timing-function: ease-in; }
+  56% { left: 59%; top: 68%; transform: rotate(210deg); animation-timing-function: ease-out; }
+  70% { left: 69%; top: 42%; transform: rotate(265deg); animation-timing-function: ease-in; }
+  85% { left: 77%; top: 68%; opacity: 1; transform: rotate(320deg); }
+  100% { left: 83%; top: 58%; opacity: 0; transform: rotate(370deg); }
+}
 
 .grid, .feature-grid { display: grid; gap: 18px; }
 .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -202,6 +220,8 @@ tbody td:last-child { color: var(--brand-blue); font-weight: 700; }
 .partner-list li { border: 1px solid var(--line); background: var(--white); border-radius: 40px; padding: 6px 11px; font-weight: 650; font-size: .86rem; }
 .sponsors-page .callout { text-align: left; }
 .document-list { margin-top: 17px; }
+.guide-video { display: block; width: min(100%, 680px); aspect-ratio: 16 / 9; margin-block: 14px 10px; border: 0; border-radius: 12px; background: var(--brand-soft); }
+#document-info-heading { scroll-margin-top: 94px; }
 .document-card { padding: 17px 22px; }
 .document-card h2 { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; }
 .document-card ul { margin-top: 11px; }
@@ -293,5 +313,6 @@ tbody td:last-child { color: var(--brand-blue); font-weight: 700; }
   .contact-card { padding-inline: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .ace-card.is-playing .ace-ball { visibility: hidden; animation: none; }
   *, *::before, *::after { transition-duration: 0s !important; }
 }
