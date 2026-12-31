@@ -103,7 +103,7 @@ function storyImage(position) {
   return `<span class="story-image image-${position}" aria-hidden="true"></span>`;
 }
 
-function home() {
+function homeUpdates() {
   const today = new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Europe/Brussels', year: 'numeric', month: '2-digit', day: '2-digit',
   }).format(new Date());
@@ -112,45 +112,7 @@ function home() {
     .sort(([, , , firstDate], [, , , secondDate]) => firstDate.localeCompare(secondDate))
     .slice(0, 3);
 
-  const features = [
-    ['tennis', 'brand', 'Tennislessen', 'Van kids-tennis tot competitie. Ontdek de lessenreeksen, trainers en richtprijzen.', 'lessen.html#tennis'],
-    ['padel', 'brand', 'Padellessen', 'Leer de basis, train in groep of scherp je techniek aan met een padelcoach.', 'lessen.html#padel'],
-    ['cup', 'clay', 'Competitie & Tornooien', 'Speel mee in een interclubploeg of schrijf je in voor een tornooi.', 'competitie.html'],
-  ];
   return `
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow hero-location">${icon('pin', 16)} Brasschaat</p>
-          <h1>Welkom bij Koninklijke<br class="desktop-break"> SOC Tennis & Padel.</h1>
-          <p>Al decennialang een plek voor sport, plezier en competitie. Ontdek onze gravelterreinen, padelvelden en het gezellige clubhuis.</p>
-          <div class="actions">${button('Bekijk lessen & aanbod', '#aanbod', 'outline')}${button('Wie is wie & Contact', 'contact.html', 'outline', 'diagonal')}</div>
-        </div>
-        <aside class="club-stats" aria-label="Onze club in cijfers">
-          <h2>${icon('group', 19)} Onze club in cijfers</h2>
-          <dl>
-            <div class="ace-card">
-              <dt>Verlichte gravelterreinen</dt>
-              <dd>
-                <button class="ace-trigger" type="button" aria-label="5 verlichte gravelterreinen">5</button>
-                <span class="ace-ball" aria-hidden="true">${icon('tennis', 19)}</span>
-                <span class="ace-message" role="status"></span>
-              </dd>
-            </div>
-            <div><dt>Verlichte outdoor padelvelden</dt><dd>2</dd></div>
-            <div><dt>Leden & jeugdspelers</dt><dd>350+</dd></div>
-            <div><dt>Interclubploegen</dt><dd>15+</dd></div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-    <section id="aanbod" class="wrap feature-grid" aria-label="Lessen en competitie">
-      ${features.map(([symbol, tone, title, description, href]) => `
-        <a class="card feature-card" href="${href}">
-          <div class="feature-top">${tileIcon(symbol, tone)}<span class="card-arrow">${icon('diagonal', 19)}</span></div>
-          <h2>${title}</h2><p>${description}</p>
-        </a>`).join('')}
-    </section>
     <section class="wrap home-news">
       <div class="section-heading"><h2>Eerstvolgende activiteiten</h2>${textLink('Bekijk de clubkalender', 'kalender.html')}</div>
       ${upcoming.length ? `
@@ -274,7 +236,7 @@ function sportTabs(tennisContent, padelContent) {
 }
 
 function lessons() {
-  return pageLayout('Tennis & padel', 'Lessen & Tennisschool', 'Bekijk het lesaanbod en de inschrijfmogelijkheden voor tennis en padel.', sportTabs(tennis, padel));
+  return pageLayout('Lessen &amp; Tennisschool', 'Tennis- en padellessen in Brasschaat', 'Bekijk de tennislessen, jeugdkampen en padellessen bij Koninklijke SOC.', sportTabs(tennis, padel));
 }
 
 const interclub = [
@@ -537,8 +499,15 @@ function contact() {
     </section>`);
 }
 
-const views = { home, lessen: lessons, tennis: lessons, padel: lessons, competitie: competition, kalender: calendar, sponsors, socials, documenten: documents, 'lid-worden': membership, contact };
-document.querySelector('#inhoud').innerHTML = views[page]();
+const views = { tennis: lessons, padel: lessons, competitie: competition, kalender: calendar, sponsors, socials, documenten: documents, 'lid-worden': membership, contact };
+const main = document.querySelector('#inhoud');
+if (page === 'home') {
+  main.insertAdjacentHTML('beforeend', homeUpdates());
+} else if (page === 'lessen') {
+  document.getElementById('lesson-panels').outerHTML = sportTabs(tennis, padel);
+} else {
+  main.innerHTML = views[page]();
+}
 
 if (page === 'home') {
   const aceCard = document.querySelector('.ace-card');
